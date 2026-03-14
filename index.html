@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xəbər Plus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #e74c3c; --dark: #121212; --bg-color: #ffffff; --text-color: #333333; --card-bg: #f4f4f4; }
+        body.dark-mode { --bg-color: #121212; --text-color: #e0e0e0; --card-bg: #1e1e1e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: 0.3s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .main-header { padding: 20px 0; border-bottom: 2px solid #eee; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { font-size: 32px; font-weight: 900; text-transform: uppercase; color: var(--text-color); }
+        .logo span { color: var(--primary); }
+        .search-box { display: flex; align-items: center; background: var(--card-bg); padding: 8px 15px; border-radius: 20px; }
+        .search-box input { border: none; background: none; outline: none; margin-right: 10px; color: var(--text-color); }
+        
+        .main-nav { background: var(--bg-color); margin-top: 20px; border-top: 1px solid #eee; width: 100%; }
+        .main-nav ul { display: flex; list-style: none; justify-content: center; align-items: center; }
+        .main-nav ul li a { padding: 15px; text-decoration: none; color: var(--text-color); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        
+        .news-ticker { background: var(--primary); color: white; padding: 10px 0; overflow: hidden; }
+        .ticker-container { display: flex; align-items: center; }
+        .ticker-label { background: #000; padding: 5px 15px; font-size: 12px; font-weight: 700; margin-right: 20px; flex-shrink: 0; }
+        .ticker-wrapper { overflow: hidden; flex-grow: 1; }
+        .ticker-content { display: flex; gap: 40px; white-space: nowrap; animation: scroll 25s linear infinite; }
+        @keyframes scroll { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+        
+        .news-section { padding: 40px 0; }
+        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .news-card { background-color: var(--card-bg); padding: 15px; border: 1px solid #ccc; }
+        
+        .footer-info { background: #121212; color: #fff; padding: 40px 0; margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .chat-bot-icon { position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; z-index: 1000; }
+        .chat-popup { display: none; position: absolute; bottom: 80px; right: 0; width: 250px; background: white; color: #333; padding: 15px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .chat-bot-icon:hover .chat-popup { display: block; }
+        #dark-mode-toggle { cursor: pointer; background: none; border: none; font-size: 20px; color: var(--text-color); }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="container header-content">
+        <div class="logo"><h1>XƏBƏR <span>PLUS</span></h1></div>
+        <div class="search-box">
+            <input type="text" placeholder="Xəbər axtar...">
+            <i class="fas fa-search"></i>
+            <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#">SİYASƏT</a></li>
+                <li><a href="#">CƏMİYYƏT</a></li>
+                <li><a href="#">HADİSƏ</a></li>
+                <li><a href="#">REPORTAJ</a></li>
+                <li><a href="#">DÜNYA</a></li>
+                <li><a href="#">İQTİSADİYYAT</a></li>
+                <li><a href="#">İDMAN</a></li>
+                <li><a href="#">MƏDƏNİYYƏT</a></li>
+                <li><a href="#">ŞOU-BİZNES</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<div class="news-ticker">
+    <div class="container ticker-container">
+        <div class="ticker-label">SON DƏQİQƏ</div>
+        <div class="ticker-wrapper">
+            <div class="ticker-content" id="live-date"></div>
+        </div>
+    </div>
+</div>
+
+<section class="news-section">
+    <div class="container">
+        <div class="news-grid">
+            <article class="news-card"><h3>Siyasətdə yeni mərhələ başladı</h3></article>
+            <article class="news-card"><h3>İqtisadiyyatda gözlənilən yüksəliş</h3></article>
+            <article class="news-card"><h3>Dünyada nələr baş verir?</h3></article>
+        </div>
+    </div>
+</section>
+
+<section class="footer-info">
+    <div class="container footer-grid">
+        <div class="about-us"><h3>HAQQIMIZDA</h3><p>Xəbər Plus - operativ və qərəzsiz xəbər mənbəyi.</p></div>
+        <div class="contact-info"><h3>ƏLAQƏ</h3><p><i class="fas fa-envelope"></i> info@xeberin.az</p></div>
+        <div class="address-info"><h3>ÜNVAN</h3><p><i class="fas fa-map-marker-alt"></i> Bakı şəhəri, Nərimanov</p></div>
+    </div>
+</section>
+
+<div class="chat-bot-icon">
+    <i class="fas fa-comment-dots"></i>
+    <div class="chat-popup">
+        <p>Hadisəni paylaşın!</p>
+        <textarea></textarea>
+        <button>Göndər</button>
+    </div>
+</div>
+
+<script>
+    const toggleBtn = document.getElementById('dark-mode-toggle');
+    toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const icon = toggleBtn.querySelector('i');
+        icon.classList.toggle('fa-moon');
+        icon.classList.toggle('fa-sun');
+    });
+
+    function updateDate() {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('live-date').innerText = new Date().toLocaleDateString('az-AZ', options);
+    }
+    updateDate();
+</script>
+
+</body>
+</html>
