@@ -1,0 +1,13 @@
+backend:
+  name: git-gateway
+  branch: main
+media_folder: "uploads"
+collections:
+  - name: "blog"
+    label: "Xəbərlər"
+    folder: "blog"
+    create: true
+    fields:
+      - {label: "Başlıq", name: "title", widget: "string"}
+      - {label: "Mətn", name: "body", widget: "markdown"}
+      - {label: "Müəllif", name: "author", widget: "string"}
